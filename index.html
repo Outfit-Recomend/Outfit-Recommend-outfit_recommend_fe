@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>Daily Outfit 추천</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 랜딩 섹션 -->
+  <section id="landing" class="landing">
+    <div class="landing-inner">
+      <div class="landing-badge">AI Outfit Picker</div>
+
+      <!-- 타이핑 애니메이션 -->
+      <h1 class="landing-title">
+        <div class="title-wrapper">
+          <span id="typingText" data-text="오늘 옷, AI한테 맡겨볼래?"></span>
+        </div>
+      </h1>
+
+      <p class="landing-subtitle">
+        옷 사진 한 장만 올리면,<br />
+        어울리는 코디를 바로 추천해줘요.
+      </p>
+
+      <button id="startBtn" class="primary-btn">
+        추천 받으러 가기
+      </button>
+    </div>
+
+    <div class="bubble bubble-1"></div>
+    <div class="bubble bubble-2"></div>
+    <div class="bubble bubble-3"></div>
+  </section>
+
+  <!-- 앱 섹션 -->
+  <section id="appSection" class="app-section">
+    <div class="container">
+      <h1>Daily Outfit 추천</h1>
+
+      <div class="upload-box">
+        <label for="imageInput">옷 사진을 업로드하세요</label>
+
+        <div class="file-upload">
+          <button id="fakeUploadBtn" class="primary-btn upload-btn">
+            이미지 선택하기
+          </button>
+          <span id="fileName">선택된 파일 없음</span>
+          <input id="imageInput" type="file" accept="image/*" />
+        </div>
+      </div>
+
+      <div id="previewWrapper" class="preview hidden">
+        <p>선택한 이미지</p>
+        <img id="previewImage" alt="미리보기" />
+      </div>
+
+      <button id="recommendBtn" class="primary-btn" disabled>
+        코디 추천 받기
+      </button>
+
+      <div id="result" class="result hidden">
+        <h2>추천 코디</h2>
+        <p id="description"></p>
+        <div id="items" class="items"></div>
+      </div>
+
+      <p id="errorText" class="error hidden"></p>
+    </div>
+  </section>
+
+  <!-- 순수 JS 로딩 오버레이 -->
+  <div id="loadingOverlay" class="loading-overlay hidden">
+    <div class="loader-wrapper">
+      <div class="loader-spinner"></div>
+      <p class="loading-main">코디를 추천 받고 있습니다. 잠시만 기다려주세요.</p>
+      <p class="loading-sub">*코디 추천은 약 1분 가량 소요됩니다.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
